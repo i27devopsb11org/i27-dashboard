@@ -9,3 +9,8 @@ jobs:
           - name: Print Schedule information
             run: |
                 echo "Event Triggered by : ${{ github.event_name }}"
+
+# UTC time frame 
+
+# not ist 
+
