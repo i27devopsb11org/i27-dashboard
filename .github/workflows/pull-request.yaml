@@ -1,0 +1,18 @@
+name: Pull Request Event 
+run-name: "Triggered the ${{ github.ref_name }} branch  by ${{ github.actor }}"
+on: 
+    pull_request: 
+jobs:
+    pull-request-job:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Print Pull Request Details
+          run: |
+                echo "================================="
+                echo "Triggered by : Pull Request EVENT"
+                echo "================================="
+                echo "Event Triggered by : ${{ github.event_name }}"
+                echo "Source Branch     : ${{ github.head_ref }}"
+                echo "Target Branch     : ${{ github.base_ref}}"
+                echo "This workflow is triggered by : ${{ github.actor }}" 
+                echo "CommitSHA is : ${{ github.sha }}"
