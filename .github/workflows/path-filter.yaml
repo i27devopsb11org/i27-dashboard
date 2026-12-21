@@ -1,4 +1,5 @@
 name: Path Filter 
+run-name: "Triggered the ${{ github.ref_name }} branch  by ${{ github.actor }}"
 on: 
   workflow_dispatch: 
   push:
