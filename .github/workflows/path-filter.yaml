@@ -1,0 +1,25 @@
+name: Path Filter 
+on: 
+  workflow_dispatch: 
+  push:
+    branches: 
+    - master
+    - develop
+    paths: 
+    - 'src/**' # any file inside the src folder 
+    - 'pom.xml' #build... pom.xml changed
+    - 'Dockerfile' # when a dockerfile is changed workflow will trigger
+jobs: 
+    show-info:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Show what triggered this 
+            run: |
+                echo "================================="
+                echo "Triggered by : PUSH EVENT"
+                echo "================================="
+                echo "Event Triggered by : ${{ github.event_name }}"
+                echo "Repository: ${{ github.repository }}"
+                echo "Branch : ${{ github.ref_name }}"
+                echo "This workflow is triggered by : ${{ github.actor }}" 
+                echo "CommitSHA is : ${{ github.sha }}"
