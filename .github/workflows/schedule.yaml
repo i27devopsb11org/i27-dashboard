@@ -1,0 +1,11 @@
+name: Schedule-event 
+on: 
+    schedule:
+        - cron: '*/5 * * * *'
+jobs:
+    schedule-demo-job:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Print Schedule information
+            run: |
+                echo "Event Triggered by : ${{ github.event_name }}"
