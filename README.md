@@ -5,3 +5,4 @@
 
 * Implemented some java depenedencies fixes
 * new fix 
+* new fix by developers
