@@ -5,5 +5,10 @@ jobs:
     test-job:
         runs-on: ubuntu-latest
         steps:
-            - name: List of files in my repo
-              run: ls -la
+            - name: manually cloning the repo
+              run: |
+                git clone https://github.com/i27devopsb11org/i27-dashboard.git .
+                echo "============ printing working director ==============="
+                pwd
+                echo "============ List of files in my repo ============"
+                ls -la 
