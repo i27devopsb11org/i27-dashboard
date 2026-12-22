@@ -10,7 +10,7 @@ substitutions:
   _REPO: i27academy-devops-dashboard
   _IMAGE: i27academy-devops-dashboard
   _SERVICE: i27academy-devops-dashboard
-  _PROJECT_ID: i27-corehr-nonprod'  # Replace with your actual GCP project ID
+  _PROJECT_ID: 'i27-corehr-nonprod'  # Replace with your actual GCP project ID
 
 images:
   - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_IMAGE}:${COMMIT_SHA}'
