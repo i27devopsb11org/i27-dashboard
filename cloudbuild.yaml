@@ -3,14 +3,14 @@
 #       gcloud artifacts repositories create i27academy-devops-dashboard \
 #         --repository-format=docker \
 #         --location=us-central1 \
-#         --project=project-297df0e3-3d6b-40a7-aab
+#         --project=i27-corehr-nonprod
 
 substitutions:
   _REGION: us-central1
   _REPO: i27academy-devops-dashboard
   _IMAGE: i27academy-devops-dashboard
   _SERVICE: i27academy-devops-dashboard
-  _PROJECT_ID: 'project-297df0e3-3d6b-40a7-aab'  # Replace with your actual GCP project ID
+  _PROJECT_ID: 'i27-corehr-nonprod'  # Replace with your actual GCP project ID
 
 images:
   - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_IMAGE}:${COMMIT_SHA}'
