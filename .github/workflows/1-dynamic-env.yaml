@@ -1,0 +1,17 @@
+name: 1-dynamic-env
+on: workflow_dispatch
+jobs:
+    dynamic-demo-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Set Variables 
+              run: 
+                echo "APP_VERSION=1.0" >> $GITHUB_ENV
+                echo "Name=Siva" >> $GITHUB_ENV
+                echo "Trying to print APP_VERSION and Name in the same step"
+                echo $APP_VERSION
+                echo $NAME
+            - name: Using varibles
+              run: |
+                echo "Application version is $APP_VERSION"
+                echo "Name is $NAME"
