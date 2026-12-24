@@ -1,0 +1,17 @@
+name: 1-env-variables 
+on: 
+    workflow_dispatch: 
+# defining env variables at the workflow level
+env:
+    APP_NAME: i27Academy
+    ENVIRONMENT: test
+jobs:
+    env-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Print Variables 
+              run: |
+                echo "**************** Printing the variables **************"
+                echo "My application name is    : $APP_NAME"
+                echo "My Environment is         : $ENVIRONMENT"
+                echo "My Application name is $APP_NAME and my environment is $ENVIRONMENT"
