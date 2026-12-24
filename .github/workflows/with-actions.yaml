@@ -19,3 +19,9 @@ jobs:
             # - name: Build the project
             #   run: mvn package -DskipTests
 
+
+
+            # actions/checkout@v7
+            # actions/checkout@main
+            # actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+            # tag is preffered..... f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a

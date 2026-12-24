@@ -1,10 +1,10 @@
-name: 1-env-variables 
+name: 1-env-workflow-variables 
 on: 
     workflow_dispatch: 
 # defining env variables at the workflow level
 env:
     APP_NAME: i27Academy
-    ENVIRONMENT: test
+    ENVIRONMENT: prod
 jobs:
     env-job:
         runs-on: ubuntu-latest
