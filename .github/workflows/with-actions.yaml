@@ -1,0 +1,21 @@
+name: With Actions
+on: 
+    workflow_dispatch: 
+jobs:
+    with-actions:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v7
+            - name: Setup Java 
+              uses: actions/setup-java@v6
+              with:
+                java-version: '21'
+                distributions: 'temurin'
+            - name: Verify Java installation
+              run: |
+                java -version
+                echo "JAVA_HOME: $JAVA_HOME"
+            # - name: Build the project
+            #   run: mvn package -DskipTests
+
