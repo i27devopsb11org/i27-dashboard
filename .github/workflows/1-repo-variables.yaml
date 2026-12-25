@@ -1,0 +1,31 @@
+name: Repo Variables
+on: 
+    workflow_dispatch: 
+jobs:
+    variable-demo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Print Variables at repo level
+              run: |
+                echo "======================================="
+                echo "Repository Level Variables"
+                echo "======================================="
+                echo "My Application name is        : ${{ vars.APP_NAME }}"
+                echo "Environment to be deployed is : ${{ vars.DEPLOY_ENV}}"
+                echo "Docker registry is            : ${{ vars.REGISTRY}}"
+                echo "Variables values are visible in logs.... because these are non sensitive info"
+            - name: env implementation
+              env: 
+                    ENV_VAR: "I am inside the yaml file"
+              run: |
+                echo "Env variable is : $ENV_VAR"
+                echo "rep env is       : ${{ vars.DEPLOY_ENV }}"
+
+# 3 types of variables
+# repo level variables  : every workflow in the repo can use these variables
+# Org level variables   : every repository under this org can use these variables.
+# env: this is scoped at workflow, job, steps
+# environment variables: WILL CHECK LATER
+
+
+
