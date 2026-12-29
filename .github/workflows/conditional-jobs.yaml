@@ -9,10 +9,10 @@ jobs:
             should-deploy: ${{ steps.branch-check.outputs.value }}
             environment: ${{ steps.env-check.outputs.value }}
         steps:
-            - name: Check if this is a main branch 
+            - name: Check if this is a master branch 
               id: branch-check 
               run: |
-                if [ "${{ github.ref_name }}" = "main" ]; then 
+                if [ "${{ github.ref_name }}" = "master" ]; then 
                     echo "value=true" >> $GITHUB_OUTPUT
                 else
                     echo "value=false" >> $GITHUB_OUTPUT
@@ -20,7 +20,7 @@ jobs:
             - name: Set Environment based on the branch
               id: env-check 
               run: |
-                if [ "${{ github.ref_name }}" = "main" ]; then 
+                if [ "${{ github.ref_name }}" = "master" ]; then 
                     echo "value=production" >> $GITHUB_OUTPUT
                 else
                     echo "value=development" >> $GITHUB_OUTPUT
