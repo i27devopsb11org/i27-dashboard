@@ -16,4 +16,4 @@ jobs:
                 echo "READING STEP OUTPUT"
                 echo "================================"
                 echo "Message Given is : ${{ steps.my-step.outputs.message }}"
-                echo "Printing X value : ${{ steps.my-step.outcome.x}}"
+                echo "Printing X value : ${{ steps.my-step.outputs.x}}"
