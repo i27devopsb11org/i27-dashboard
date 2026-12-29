@@ -6,7 +6,7 @@ jobs:
       runs-on: ubuntu-latest
       outputs:
         image-tag: ${{ steps.tag.outputs.image_id}}
-        app-name:   ${{ steps.app.outputs.app }}
+        app-name:   ${{ steps.app.outputs.value }}
       steps:
         - name: Generate image tag
           id: tag
