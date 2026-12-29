@@ -11,7 +11,7 @@ jobs:
         - name: Generate image tag
           id: tag
           run: |
-            echo "image_id: ${{github.sha}}" >> $GITHUB_OUTPUT
+            echo "image_id=${{github.sha}}" >> $GITHUB_OUTPUT
         - name: Set app name
           id: app
           run: |
