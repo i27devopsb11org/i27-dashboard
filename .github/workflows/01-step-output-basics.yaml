@@ -1,0 +1,19 @@
+name: Step-Basic-Output
+on: 
+    workflow_dispatch: 
+jobs:
+    step-output-demo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Set a step output
+              id: my-step # this can anything
+              run: |
+                echo "message=Hello from i27academy" >> $GITHUB_OUTPUT
+                echo "x=10" >> $GITHUB_OUTPUT
+            - name: Read the step output
+              run: |
+                echo "================================"
+                echo "READING STEP OUTPUT"
+                echo "================================"
+                echo "Message Given is : ${{ steps.my-step.outputs.message }}"
+                echo "Printing X value : ${{ steps.my-step.outcome.x}}"
