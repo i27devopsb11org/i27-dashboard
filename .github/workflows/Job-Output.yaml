@@ -1,0 +1,27 @@
+name: Job Output
+on: workflow_dispatch
+jobs:
+    prepare-job: # job id 
+      name: Prepare Job Name  #Job Name 
+      runs-on: ubuntu-latest
+      outputs:
+        image-tag: ${{ steps.tag.outputs.image_id}}
+        app-name:   ${{ steps.app.outputs.app }}
+      steps:
+        - name: Generate image tag
+          id: tag
+          run: |
+            echo "image_id: ${{github.sha}}" >> $GITHUB_OUTPUT
+        - name: Set app name
+          id: app
+          run: |
+            echo "value=i27academy-devops-dashboard" >> $GITHUB_OUTPUT
+    build:
+        name: Build Job Name
+        runs-on: ubuntu-latest
+        needs: prepare-job
+        steps:
+          - name: Use job outputs from prepare job
+            run: |
+                echo "App name is : ${{ needs.prepare-job.outputs.app-name}}"
+                echo "image tag is: ${{ needs.prepare-job.outputs.image-tag}}"
