@@ -1,0 +1,37 @@
+name: Context Inputs
+on:
+    workflow_dispatch: 
+        inputs:
+            environment:
+                description: My Target Environment 
+                type: choice
+                options:
+                    - development
+                    - staging
+                    - production 
+                default: development
+            version:
+                description: Version to deploy
+                type: string
+                default: 'v1.1.1'
+            skip-tests:
+                description: Skip Tests ? 
+                type: boolean
+                default: false
+jobs:
+    github-context-demo:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Printing github.* context
+          run: |
+            echo "Repository is             : ${{ github.repository }}"
+            echo "Ref Name is               : ${{ github.ref_name }}"
+            echo "Whos is running it        : ${{ github.actor }}"
+            echo "Commit id is              : ${{ github.sha }}"
+        - name: Printing runner*. context
+          run: |
+            echo "Runner OS is              : ${{ runner.os }}"
+            echo "Runner Arch is            : ${{ runner.arch }}"
+        - name: Conditional step based on the os 
+          if: runner.os == 'Linux'
+          run: echo "This step will only run when the runner is on Linux "
