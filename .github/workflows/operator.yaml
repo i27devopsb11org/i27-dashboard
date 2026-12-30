@@ -1,0 +1,16 @@
+name: Operators
+on: 
+    workflow_dispatch: 
+        inputs:
+            environment:
+                type: choice
+                options: [ development, staging, production]
+                default: development
+jobs:
+    operators-job:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Comparision Operator
+          run: |
+            echo "ref_name == main : ${{ github.ref_name == 'main'}}"
+            echo "run_number > 0   : ${{ github.run_number > 0 }}"
