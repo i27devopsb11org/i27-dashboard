@@ -27,3 +27,7 @@ jobs:
             echo "Environment Selected is       : ${{ inputs.environment }}"
             echo "Version Taken is              : ${{ inputs.version }}"
             echo "Skip tests                    : ${{ inputs.skip-tests}}"
+        - name: Using inputs as condtions
+          if: inputs.environment == 'production'
+          run: 
+            echo "Running my applicaiton into production ......"
